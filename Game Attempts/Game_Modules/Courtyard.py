@@ -32,6 +32,7 @@ top_bound = 80
 bottom_bound = 640
 right_bound = 1200
 left_bound = 80
+Highscore = 0
 current_time = 0
 camera_offset = vector(0,0)
 Movement_Stopped = False
@@ -41,6 +42,33 @@ for x in range(45):
     for y in range(45):
         grid[(x,y)] = {"accessible": True,
                        "cost": 1 }
+
+def end_courtyard():
+    global Highscore
+    File = open("Game Attempts\\save file.txt","a")
+    File.close()
+    save_file = open("Game Attempts\\save file.txt","r")
+    first_line = save_file.readline()
+    if len(first_line) > 10:
+        print(first_line[11::])
+        Highscore = str(first_line[11::])
+        if int(Highscore) > player.sprite.coins:
+            save_file.close()
+        else:
+            Highscore = player.sprite.coins
+            save_file.close()
+            save_file = open("Game Attempts\\save file.txt","w")
+            save_file.write("Highscore: " + str(Highscore))
+            save_file.close()
+
+    else: 
+        save_file.close()
+        save_file = open("Game Attempts\\save file.txt","w")
+        save_file.write("Highscore: " + str(player.sprite.coins))
+        Highscore = str(player.sprite.coins)
+        save_file.close()
+    
+
 
 # initialise function for death game reset
 def initialise():

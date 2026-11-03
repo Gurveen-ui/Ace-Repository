@@ -221,6 +221,7 @@ while True:
                         Global_Assets.section = "End_Menu"
                         if Courtyard.game_start_time == 0:
                             Courtyard.game_start_time = Courtyard.current_time
+                        Courtyard.end_courtyard()
             if event.type == pygame.QUIT:
                 pygame.quit()
                 exit()
@@ -293,7 +294,7 @@ while True:
         Screen.blit(Global_Assets.Royal_Font.render("You defended the castle!! and the wedding,", False, (150,150,150)),( 90, 285))
         Screen.blit(Global_Assets.Royal_Font.render("it was successful..", False, (150,150,150)),(250, 315))
         Screen.blit(Global_Assets.Royal_Font.render("Current Score: " + str(Courtyard.player.sprite.coins), False, (0,0,0)),(70, 355))
-        Screen.blit(Global_Assets.Royal_Font.render("Past Highscore: " + str(Courtyard.player.sprite.coins), False, (0,0,0)),(380, 355))
+        Screen.blit(Global_Assets.Royal_Font.render("Past Highscore: " + str(Courtyard.Highscore), False, (0,0,0)),(380, 355))
         Screen.blit(Global_Assets.Royal_Font.render("Enemies slain: " + str(Courtyard.player.sprite.enemies_killed), False, "purple"),(70, 395))
         Screen.blit(Global_Assets.Royal_Font.render("Hp Remaining: " + str(Courtyard.player.sprite.health), False, (0,255,0)),(70, 435))
         Screen.blit(Global_Assets.Royal_Font.render("Hp Recovered: " + str(Courtyard.player.sprite.health_gained), False, (255,0,0)),(70, 475))

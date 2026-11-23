@@ -189,7 +189,7 @@ while True:
                             surface = Courtyard.player.sprite.wind_projectile
                             Courtyard.player.sprite.wind_projectiles.append({"surface": surface, 
                                      "rect": surface.get_rect(center = Courtyard.player.sprite.rect.center - Courtyard.camera_offset), 
-                                     "velocity": Courtyard.vector(Courtyard.player.sprite.velocity.x * 1.2, -17),
+                                     "velocity": Courtyard.vector(Courtyard.player.sprite.velocity.x * 1.4, -20),
                                      "pos": Courtyard.player.sprite.rect.center - Courtyard.camera_offset, 
                                      "thrown": Courtyard.current_time})
                     if event.key == pygame.K_c:

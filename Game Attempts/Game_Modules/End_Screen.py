@@ -9,7 +9,7 @@ Board = pygame.image.load("Game Attempts\\Images\\End_Menu\\Board.png").convert_
 Knight = pygame.image.load("Game Attempts\\Images\\Start_Menu\\Knight Display\\Knight Pixel.png").convert_alpha()
 Knight_Rect = Knight.get_rect(bottomright = (1260, 700))
 
-Button_Hover = Global_Assets.Button_Hover()
+Button_Hover = Global_Assets.Button_Hover
 
 
 # start button class

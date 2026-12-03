@@ -11,7 +11,7 @@ Title_Rect = AkaKnight.get_rect(center = (640, 165))
 Knight = pygame.image.load("Game Attempts\\Images\\Start_Menu\\Knight Display\\Knight Pixel.png").convert_alpha()
 Knight_Rect = Knight.get_rect(center = (935, 465))
 
-Button_Hover = Global_Assets.Button_Hover()
+Button_Hover = Global_Assets.Button_Hover
 
 # start button class
 class Start_Button(pygame.sprite.Sprite):

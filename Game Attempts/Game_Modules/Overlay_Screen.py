@@ -7,7 +7,7 @@ pygame.display.set_caption("paused")
 # death message for death screen 
 death_message = pygame.image.load("Game Attempts\\Images\\Death Message Pixel.png").convert_alpha()
 
-Button_Hover = Global_Assets.Button_Hover()
+Button_Hover = Global_Assets.Button_Hover
 
 # start button class
 class Start_Button(pygame.sprite.Sprite):

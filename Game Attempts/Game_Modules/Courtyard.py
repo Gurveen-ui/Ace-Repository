@@ -1277,19 +1277,20 @@ class Witch(Courtyard_Enemies):
 
     def Use_Heal(self):
         if self.throw_time + 2000 <= current_time:
-            enemy_list = enemies.copy()
-            enemy_list.remove(self)
-            enemy = min(enemy_list, key=lambda enemy: h_value(enemy.grid_pos, player.sprite.grid_pos))
-            pixel_distance = find_pixel_distance(self.grid_pos, enemy.grid_pos)
-            velocity = vector(5,5)
-            if pixel_distance.x != 0 or pixel_distance.y != 0: velocity = (pixel_distance).normalize() * 18
-            surface = witch_projectile
-            self.projectiles.append({"surface": surface, 
-                                     "rect": surface.get_rect(center = self.rect.center - camera_offset), 
-                                     "velocity": velocity,
-                                     "pos": self.rect.center - camera_offset, 
-                                     "thrown": current_time})
-            self.throw_time = current_time
+            if enemy_list():
+                enemy_list = enemies.copy()
+                enemy_list.remove(self)
+                enemy = min(enemy_list, key=lambda enemy: h_value(enemy.grid_pos, player.sprite.grid_pos))
+                pixel_distance = find_pixel_distance(self.grid_pos, enemy.grid_pos)
+                velocity = vector(5,5)
+                if pixel_distance.x != 0 or pixel_distance.y != 0: velocity = (pixel_distance).normalize() * 18
+                surface = witch_projectile
+                self.projectiles.append({"surface": surface, 
+                                        "rect": surface.get_rect(center = self.rect.center - camera_offset), 
+                                        "velocity": velocity,
+                                        "pos": self.rect.center - camera_offset, 
+                                        "thrown": current_time})
+                self.throw_time = current_time
 
     def Heal_blit(self, type):
         if type == None:

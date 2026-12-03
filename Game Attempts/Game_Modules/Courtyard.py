@@ -545,8 +545,8 @@ class Player(pygame.sprite.Sprite):
 
     def bean(self, type):
         if type == None:
-            if self.wind_projectiles:
-                for projectile in self.wind_projectiles:
+            if self.bean_projectiles:
+                for projectile in self.bean_projectiles:
                     if projectile["rect"].colliderect(Screen.get_rect()):
                         Screen.blit(projectile["surface"], projectile["rect"])
         elif type == "functional":
@@ -669,6 +669,7 @@ class Levels():
         if self.wave_completed == True:
             if self.wave == 5:
                 Global_Assets.section = "End_Menu"
+                end_courtyard()
             elif self.completed_time + 8000 < current_time:
                 self.Choose_Enemies()
         

@@ -1,5 +1,5 @@
 # imports and initialises modules and creates display
-import pygame
+import pygame, Global_Assets
 pygame.init()
 Screen = pygame.display.set_mode((1280,720))
 pygame.display.set_caption("paused")
@@ -7,17 +7,7 @@ pygame.display.set_caption("paused")
 # death message for death screen 
 death_message = pygame.image.load("Game Attempts\\Images\\Death Message Pixel.png").convert_alpha()
 
-# button hover function, checks if mouse is hovering above a button and also changes the image size
-def Button_Hover(Button):
-        Mouse_x, Mouse_Y = pygame.mouse.get_pos()
-        if Button.sprite.rect.collidepoint((Mouse_x, Mouse_Y)):
-            Button.sprite.Mouse_Sprite_Collision = True
-            Button.sprite.image = Button.sprite.Hover_Image
-            Button.sprite.rect = Button.sprite.image.get_rect(center = Button.sprite.center)
-        else:
-            Button.sprite.Mouse_Sprite_Collision = False
-            Button.sprite.image = Button.sprite.Still_Image
-            Button.sprite.rect = Button.sprite.image.get_rect(center = Button.sprite.center)
+Button_Hover = Global_Assets.Button_Hover()
 
 # start button class
 class Start_Button(pygame.sprite.Sprite):

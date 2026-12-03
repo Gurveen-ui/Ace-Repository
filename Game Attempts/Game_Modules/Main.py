@@ -277,7 +277,7 @@ while True:
         # pygame.draw.rect(Screen, "red", Courtyard.player.sprite.rect)
         # pygame.draw.rect(Screen, "red", Courtyard.wall_npc.sprite.rect)
     
-    # end menu section, currently an else statement as end module is yet to be made
+    # end menu section
     elif Global_Assets.section == "End_Menu":
         for event in pygame.event.get():
             if End_Screen.start_button.sprite.Mouse_Sprite_Collision == True  and event.type == pygame.MOUSEBUTTONDOWN:

@@ -1360,6 +1360,3 @@ class Coin(pygame.sprite.Sprite):
 difficulties = {1: [Goofy_Slimes, Dash_Slimes], 
                 2: [Ninja_Slimes, Wizard],
                 3: [Witch]}
-
-# difficulties = {1: [Wizard], 
-#                 2: [Wizard]}

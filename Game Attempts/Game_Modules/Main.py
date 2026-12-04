@@ -114,8 +114,6 @@ while True:
     elif Global_Assets.section == "Corridor":
         for event in pygame.event.get():
             if event.type == pygame.KEYDOWN and Corridor.Movement_Stopped == False:
-                if event.key == pygame.K_j:
-                    Global_Assets.section = "Courtyard"
                 if event.key == pygame.K_SPACE and Corridor.player.sprite.jump_count == 0:
                     Corridor.player.sprite.gravity = -20
                     Corridor.player.sprite.jump_count += 1
@@ -217,11 +215,6 @@ while True:
                                      "velocity": Courtyard.vector(velocity),
                                      "pos": Courtyard.player.sprite.rect.center - Courtyard.camera_offset, 
                                      "thrown": Courtyard.current_time})
-                    if event.key == pygame.K_k:
-                        Global_Assets.section = "End_Menu"
-                        if Courtyard.game_start_time == 0:
-                            Courtyard.game_start_time = Courtyard.current_time
-                        Courtyard.end_courtyard()
             if event.type == pygame.QUIT:
                 pygame.quit()
                 exit()
